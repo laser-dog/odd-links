@@ -35,7 +35,7 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  min-height: 100vh; background: var(--table); color: var(--ink);
+  overflow-x: clip; min-height: 100vh; background: var(--table); color: var(--ink);
   font: 400 15px/1.45 var(--text); -webkit-font-smoothing: antialiased;
 }
 .page {
@@ -119,6 +119,17 @@ h1 span { color: var(--table) ; background: var(--ink); padding: 1px 8px 2px; }
 .btn.contact:hover .go, .btn.contact:focus-visible .go { background: var(--ink); color: #F6EBE8; }
 
 
+/* Sticker NEW: óvalo lime vivo (fluo) pegado sobre la carta, como los badges del linktree */
+.badge {
+  position: absolute; z-index: 3; pointer-events: none; top: -16px; right: 18px; rotate: 10deg;
+  display: grid; place-items: center; width: 74px; height: 46px; border-radius: 50%;
+  background: #E5FF02; color: #221D1C; font-weight: 700; font-size: 15px; letter-spacing: .1em;
+  box-shadow: 0 0 0 3px #F6EBE8, 0 5px 8px rgba(34,29,28,.28);
+  transition: rotate .25s, scale .25s;
+}
+li:hover .badge { rotate: -6deg; scale: 1.08; }
+@media (prefers-reduced-motion: reduce) { .badge { transition: none; } li:hover .badge { rotate: 10deg; scale: 1; } }
+
 /* Stickers: los juguetes del equipo (img/team, de la web de ODD) pegados sobre las tarjetas */
 .links > li { position: relative; }
 .stk {
@@ -128,15 +139,14 @@ h1 span { color: var(--table) ; background: var(--ink); padding: 1px 8px 2px; }
   transition: rotate .25s, scale .25s;
 }
 li:hover .stk, .profile:hover .stk { rotate: calc(var(--r, 0deg) * -1); scale: 1.08; }
-.tag {
-  position: absolute; z-index: 2; pointer-events: none; top: -14px; left: 40px; rotate: -8deg;
-  background: #891A19; color: #F6EBE8; font-weight: 700; font-size: 13px; letter-spacing: .12em;
-  padding: 3px 10px 4px; border-radius: 4px; box-shadow: 0 0 0 2px #F6EBE8, 0 4px 6px rgba(34,29,28,.25);
-}
 .profile { position: relative; }
 @media (prefers-reduced-motion: reduce) { .stk { transition: none; } li:hover .stk, .profile:hover .stk { rotate: var(--r, 0deg); scale: 1; } }
 
-footer { margin-top: 16px; text-align: center; font-size: 12px; color: var(--soft); }
+.buddy { display: flex; justify-content: center; margin-top: 32px; }
+.buddy img { width: 70px; height: auto; rotate: 6deg; transition: rotate .25s;
+  filter: drop-shadow(2px 0 0 #F6EBE8) drop-shadow(-2px 0 0 #F6EBE8) drop-shadow(0 2px 0 #F6EBE8) drop-shadow(0 -2px 0 #F6EBE8); }
+.buddy img:hover { rotate: -6deg; }
+footer { margin-top: 8px; text-align: center; font-size: 12px; color: var(--soft); }
 footer a { color: var(--blue); text-underline-offset: 3px; }
 
 .toast {
@@ -160,8 +170,9 @@ footer a { color: var(--blue); text-underline-offset: 3px; }
 
   <header class="profile">
     <img class="avatar" src="img/odd-avatar.jpg" alt="Logo de Odd Enterprises" width="96" height="96">
-    <img class="stk" src="img/team/aldana.webp" alt="" aria-hidden="true" loading="lazy" style="--w:84px;--r:-14deg;left:calc(50% - 150px);top:6px">
-    <img class="stk" src="img/team/laura.webp" alt="" aria-hidden="true" loading="lazy" style="--w:64px;--r:16deg;left:calc(50% + 62px);top:-6px">
+    
+    
+    <img class="stk" src="img/team/fabricio.webp" alt="" aria-hidden="true" style="--w:72px;--r:-12deg;left:calc(50% - 150px);top:-4px">
     <h1><span>Odd Enterprises</span></h1>
     <p class="bio"><span>We craft ideas that move people.</span></p>
     <nav class="socials" aria-label="Redes">
@@ -173,15 +184,14 @@ footer a { color: var(--blue); text-underline-offset: 3px; }
 
   <ul class="links">
     <li>
-      <img class="stk" src="img/team/andrea.webp" alt="" aria-hidden="true" loading="lazy" style="--w:70px;--r:-12deg;left:-10px;top:-24px">
-      <a class="feature" href="https://bias-cards-fosforos.vercel.app/" target="_blank" rel="noopener">
+      <img class="stk" src="img/team/andrea.webp" alt="" aria-hidden="true" loading="lazy" style="--w:70px;--r:-12deg;left:-10px;top:-36px">
+      <span class="badge" aria-hidden="true">NEW</span>
+      <a class="feature" href="https://bias-cards-fosforos.vercel.app/" target="_blank" rel="noopener" aria-label="Nuevo: Tira las cartas en Pry, un mazo de sesgos cognitivos">
         <img src="img/pry.webp" alt="Pry, un mazo de sesgos cognitivos" width="1200" height="674" loading="lazy">
         <span class="row"><b>Tira las cartas en Pry, un mazo de sesgos cognitivos</b><span class="go" aria-hidden="true">→</span></span>
       </a>
     </li>
     <li>
-      <span class="tag">¡¡¡</span>
-      <img class="stk" src="img/team/francisco.webp" alt="" aria-hidden="true" loading="lazy" style="--w:62px;--r:10deg;right:-10px;top:-40px">
       <a class="btn" href="https://chucho.odd-enterprises.com/" target="_blank" rel="noopener">
         <span class="ic new">PLAY</span>
         <span class="tx"><b>Juega ¡Ay, que chucho!</b><small>Ponle una sudadera a nuestros amigos antes de que toquen el piso.</small></span>
@@ -189,7 +199,7 @@ footer a { color: var(--blue); text-underline-offset: 3px; }
       </a>
     </li>
     <li>
-      <img class="stk" src="img/team/santiago.webp" alt="" aria-hidden="true" loading="lazy" style="--w:58px;--r:14deg;right:46px;top:-30px">
+      
       <a class="btn" href="https://blog.odd-enterprises.com" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M9 13h6M9 17h4"/></svg></span>
         <span class="tx"><b>Lee las notas del blog</b><small>The odder side of advertisement.</small></span>
@@ -197,7 +207,7 @@ footer a { color: var(--blue); text-underline-offset: 3px; }
       </a>
     </li>
     <li>
-      <img class="stk" src="img/team/fabricio.webp" alt="" aria-hidden="true" loading="lazy" style="--w:62px;--r:-10deg;left:-12px;bottom:-26px">
+      
       <a class="btn" href="https://odd-enterprises.com" target="_blank" rel="noopener">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg></span>
         <span class="tx"><b>Visita la web de Odd Enterprises</b><small>We help brands grow with clarity, from the beginning of their challenge to the delivery of results.</small></span>
@@ -205,7 +215,7 @@ footer a { color: var(--blue); text-underline-offset: 3px; }
       </a>
     </li>
     <li>
-      <img class="stk" src="img/team/flor.webp" alt="" aria-hidden="true" loading="lazy" style="--w:62px;--r:12deg;right:48px;top:-34px">
+      
       <a class="btn contact" href="mailto:hello@odd-enterprises.com">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
         <span class="tx"><b>Contáctanos</b><small>hello@odd-enterprises.com</small></span>
@@ -214,6 +224,7 @@ footer a { color: var(--blue); text-underline-offset: 3px; }
     </li>
   </ul>
 
+  <div class="buddy"><img src="img/team/francisco.webp" alt="" aria-hidden="true" loading="lazy" width="70" height="122"></div>
   <footer>© Odd Enterprises · <a href="https://odd-enterprises.com" target="_blank" rel="noopener">odd-enterprises.com</a></footer>
 </div>
 <div class="toast" id="toast" role="status">Link copiado</div>
