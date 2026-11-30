@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/oddenterprises/links.odd-enterprises.com/
+    - /bin/cp -R index.html fonts img $DEPLOYPATH
