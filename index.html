@@ -110,13 +110,13 @@ h1 span { color: var(--table) ; background: var(--ink); padding: 1px 8px 2px; }
 .feature .go { position: static; translate: none; flex: none; }
 .feature .go { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: #F6EBE8; font-size: 14px; }
 
-/* Contacto: botón oscuro */
-.btn.contact { background: var(--dark); color: var(--on-dark); }
-.btn.contact small { color: #C9B7B1; }
-.btn.contact .go { background: var(--on-dark); color: #221D1C; }
-.btn.contact:hover, .btn.contact:focus-visible { background: var(--hover); color: var(--ink); }
-.btn.contact:hover small, .btn.contact:focus-visible small { color: var(--soft); }
-.btn.contact:hover .go, .btn.contact:focus-visible .go { background: var(--ink); color: #F6EBE8; }
+/* Contacto: tarjeta verde como el CTA de contacto de la web ODD (green, tile ink, flecha que gira) */
+.btn.contact { background: #7BE485; color: #221D1C; }
+.btn.contact small { color: #68544C; }
+.btn.contact .ic { background: #221D1C; color: #7BE485; }
+.btn.contact .go { background: #221D1C; color: #F6EBE8; transition: rotate .3s cubic-bezier(.34,1.56,.64,1); }
+.btn.contact:hover, .btn.contact:focus-visible { background: #7BE485; }
+.btn.contact:hover .go, .btn.contact:focus-visible .go { rotate: -15deg; }
 
 
 /* Sticker NEW: óvalo lime vivo (fluo) pegado sobre la carta, como los badges del linktree */
